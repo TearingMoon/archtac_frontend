@@ -1,0 +1,65 @@
+<main class="h-svh flex flex-col items-center justify-center">
+  <div class="flex w-2/3 flex-col border border-border bg-surface p-6 shadow-sm">
+    <h1>ARCHTAC</h1>
+
+    @if (action == 'login') {
+      <!-- Login form -->
+      <form class="flex flex-col gap-2" (ngSubmit)="submitLogin()">
+        <input
+          name="Username"
+          autocomplete="username"
+          [(ngModel)]="username"
+          type="text"
+          placeholder="Username"
+        />
+        <input
+          name="Password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          type="password"
+          placeholder="Password"
+        />
+        <button type="submit">Login</button>
+      </form>
+    } @else {
+      <!-- Registration form -->
+      <form class="flex flex-col gap-2" (ngSubmit)="submitRegister()">
+        <input
+          name="Username"
+          autocomplete="username"
+          [(ngModel)]="username"
+          type="text"
+          placeholder="Username"
+        />
+        <input
+          name="Email"
+          autocomplete="email"
+          [(ngModel)]="email"
+          type="email"
+          placeholder="Email"
+        />
+        <input
+          name="Password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          type="password"
+          placeholder="Password"
+        />
+        <input
+          name="RepeatPassword"
+          [(ngModel)]="repeatPassword"
+          type="password"
+          placeholder="Repeat Password"
+        />
+        <button type="submit">Register</button>
+      </form>
+    }
+    <nav>
+      @if (action == 'login') {
+        <a routerLink="/auth/register">You don't have an account? Sign up</a>
+      } @else {
+        <a routerLink="/auth/login">Already have an account? Log in</a>
+      }
+    </nav>
+  </div>
+</main>
