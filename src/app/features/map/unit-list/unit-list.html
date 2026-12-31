@@ -29,8 +29,9 @@
     (change)="filterAffiliation.emit($any($event.target).value)"
   >
     <option value="">Todas las afiliaciones</option>
-    <option value="friendly">Aliadas</option>
-    <option value="hostile">Enemigas</option>
+    @for (option of affiliationOptions; track option[0]) {
+      <option [value]="option[0]">{{ option[1] }}</option>
+    }
   </select>
   <div class="overflow-auto border-t border-line [scrollbar-width:thin]">
     @for (u of units(); track u.id) {
@@ -38,6 +39,7 @@
         class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 border-b border-[#303638] px-4 py-[15px] text-left aria-pressed:bg-[#303a40] aria-pressed:shadow-[inset_3px_0_var(--color-accent)]"
         [attr.aria-pressed]="selected()?.id === u.id"
         (click)="choose.emit(u)"
+        (dblclick)="zoomTo.emit(u)"
         [attr.data-state]="u.status"
       >
         <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />

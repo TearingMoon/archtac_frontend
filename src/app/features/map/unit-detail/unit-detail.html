@@ -1,36 +1,34 @@
 @let u = unit();
 <div
-  class="detail panel absolute bottom-8 left-1/2 flex max-w-[96%] -translate-x-1/2 items-center gap-4 px-[15px] py-[13px] text-ui whitespace-nowrap [--symbol-size:38px] max-[620px]:grid max-[620px]:w-[min(380px,96%)] max-[620px]:grid-cols-[1fr_auto_auto_auto] max-[620px]:gap-2 max-[570px]:p-2.5"
+  class="detail panel absolute bottom-8 left-1/2 flex max-w-[96%] -translate-x-1/2 items-center gap-4 px-3.75 py-3.25 text-ui whitespace-nowrap [--symbol-size:38px] max-[620px]:grid max-[620px]:w-[min(380px,96%)] max-[620px]:grid-cols-[1fr_auto_auto_auto] max-[620px]:gap-2 max-[570px]:p-2.5"
   [attr.data-state]="u.status"
 >
   <app-unit-symbol class="max-[620px]:hidden" [type]="u.type" [affiliation]="u.affiliation" />
   <span class="min-w-0"
     ><b class="block truncate">{{ u.name }}</b
-    ><small class="mt-1 truncate"
-      >{{ u.type }} · {{ u.affiliation === 'hostile' ? 'Enemiga' : 'Aliada' }}</small
-    ></span
+    ><small class="mt-1 truncate">{{ u.type }} · {{ affiliations[u.affiliation] }}</small></span
   >
   <div
-    class="info border-l border-[#485156] pr-2 pl-[18px] max-[620px]:col-span-full max-[620px]:row-start-2 max-[620px]:flex max-[620px]:justify-between max-[620px]:border-0 max-[620px]:p-0"
+    class="info border-l border-[#485156] pr-2 pl-4.5 max-[620px]:col-span-full max-[620px]:row-start-2 max-[620px]:flex max-[620px]:justify-between max-[620px]:border-0 max-[620px]:p-0"
   >
-    <span class="flex items-center gap-[7px]"><i class="status-dot"></i>{{ states[u.status] }}</span
+    <span class="flex items-center gap-1.75"><i class="status-dot"></i>{{ states[u.status] }}</span
     ><small class="mt-1 font-mono max-[570px]:text-fine max-[570px]:whitespace-normal"
       >{{ u.y }}°, {{ u.x }}°</small
     >
   </div>
 
-  <button class="primary max-[570px]:p-[9px]" (click)="edit.emit()">
+  <button class="primary max-[570px]:p-2.25" (click)="edit.emit()">
     <svg class="max-[570px]:hidden" lucideSquarePen></svg> Editar
   </button>
   <button
-    class="p-[5px] text-danger"
+    class="p-1.25 text-danger"
     title="Eliminar unidad"
     aria-label="Eliminar unidad"
     (click)="remove.emit()"
   >
     <svg lucideTrash2></svg>
   </button>
-  <button class="p-[5px] text-dim" (click)="close.emit()" aria-label="Cerrar ficha">
+  <button class="p-1.25 text-dim" (click)="close.emit()" aria-label="Cerrar ficha">
     <svg lucideX></svg>
   </button>
 </div>

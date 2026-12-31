@@ -3,16 +3,21 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 const directory = new URL('../public/symbols/', import.meta.url);
 mkdirSync(directory, { recursive: true });
 ms.setStandard('APP6');
-// APP-6 present ground units. F = friendly, H = hostile.
-for (const hostile of [false, true]) {
+// APP-6 present ground units, grouped by standard identity.
+for (const [identity, prefix, fillColor] of [
+  ['F', '', '#80E0FF'],
+  ['H', 'hostile-', '#FF8080'],
+  ['N', 'neutral-', '#AAFFAA'],
+  ['U', 'unknown-', '#FFFF80'],
+]) {
   for (const code of ['UCI', 'UCA', 'UCF', 'UCR', 'USM', 'USS', 'U']) {
-    const sidc = (hostile ? 'SHGP' : 'SFGP') + code.padEnd(11, '-');
+    const sidc = 'S' + identity + 'GP' + code.padEnd(11, '-');
     const symbol = new ms.Symbol(sidc, {
       size: 36,
-      fillColor: hostile ? '#FF8080' : '#80E0FF',
+      fillColor,
       strokeWidth: 5,
     });
     if (!symbol.isValid()) throw new Error('Invalid APP-6 SIDC ' + sidc);
-    writeFileSync(new URL((hostile ? 'hostile-' : '') + code + '.svg', directory), symbol.asSVG());
+    writeFileSync(new URL(prefix + code + '.svg', directory), symbol.asSVG());
   }
 }

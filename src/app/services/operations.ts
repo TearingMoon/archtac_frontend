@@ -1,3 +1,4 @@
+import type {Affiliation} from '../shared/affiliations';
 import { inject, Injectable, signal } from '@angular/core';
 import { AuthService } from './auth/auth.service';
 export const states = ['Operativa', 'En tránsito', 'En alerta', 'Inactiva'];
@@ -6,7 +7,7 @@ interface Troop {
   name: string;
   type: string;
   color: string;
-  affiliation: 'friendly' | 'hostile';
+  affiliation: Affiliation;
   status: number;
   coordinates: { x: number; y: number };
 }

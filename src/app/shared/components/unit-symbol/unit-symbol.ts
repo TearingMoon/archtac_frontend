@@ -1,3 +1,4 @@
+import { affiliations, Affiliation } from '../../affiliations';
 import { Component, input, computed } from '@angular/core';
 const codes = new Map([
   ['infanteria', 'UCI'],
@@ -13,16 +14,16 @@ const codes = new Map([
   host: { class: 'block w-[var(--symbol-size,32px)] flex-none' },
 })
 export class UnitSymbol {
-  readonly affiliation = input<'friendly' | 'hostile'>('friendly');
+  readonly affiliation = input<Affiliation>('friendly');
   readonly label = computed(
-    () => this.type() + (this.affiliation() === 'hostile' ? ' enemiga' : ' aliada'),
+    () => this.type() + ' ' + affiliations[this.affiliation()].toLowerCase(),
   );
   readonly type = input.required<string>();
   readonly source = computed(() => {
     const name = this.type().trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
     return (
       'symbols/' +
-      (this.affiliation() === 'hostile' ? 'hostile-' : '') +
+      (this.affiliation() === 'friendly' ? '' : this.affiliation() + '-') +
       (codes.get(name) ?? 'U') +
       '.svg'
     );

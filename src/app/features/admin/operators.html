@@ -1,11 +1,11 @@
-<main class="mx-auto max-w-[1000px] px-[18px] py-8">
+<main class="mx-auto max-w-250 px-4.5 py-8">
   <div class="flex items-center gap-3">
     <h1>Operadores</h1>
     <span class="text-dim">{{ filtered.length }}</span>
     <button class="primary ml-auto" [disabled]="busy()" (click)="edit()">+ Nuevo operador</button>
   </div>
   <input
-    class="my-[18px] max-w-[360px]"
+    class="my-4.5 max-w-90"
     type="search"
     placeholder="Buscar por nombre o correo"
     aria-label="Buscar operadores"
@@ -15,13 +15,13 @@
     <p class="py-3.5" role="alert">{{ error() }} <button (click)="load()">Recargar</button></p>
   }
   <div
-    class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-[15px] border-b border-line px-4 py-3 wrap-anywhere text-caption text-dim max-[680px]:hidden"
+    class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-3.75 border-b border-line px-4 py-3 wrap-anywhere text-caption text-dim max-[680px]:hidden"
   >
     <span>Usuario</span><span>Correo</span><span>Rol</span><span>Acciones</span>
   </div>
   @for (u of filtered; track u.id) {
     <div
-      class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-[15px] border-b border-line px-4 py-3 wrap-anywhere bg-panel text-ui max-[680px]:grid-cols-[1fr_auto] max-[680px]:gap-1.5 max-[680px]:[&>span]:col-start-1 max-[680px]:[&>span]:text-dim"
+      class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-3.75 border-b border-line px-4 py-3 wrap-anywhere bg-panel text-ui max-[680px]:grid-cols-[1fr_auto] max-[680px]:gap-1.5 max-[680px]:[&>span]:col-start-1 max-[680px]:[&>span]:text-dim"
     >
       <b
         >{{ u.username }}
@@ -32,7 +32,7 @@
       ><span>{{ u.role === 'admin' ? 'Administrador' : 'Operador' }}</span>
       <div class="max-[680px]:col-start-2 max-[680px]:row-span-3 max-[680px]:row-start-1">
         <button
-          class="p-[9px]"
+          class="p-2.25"
           [attr.aria-label]="'Editar ' + u.username"
           title="Editar"
           (click)="edit(u)"
@@ -41,7 +41,7 @@
         </button>
         @if (u.id !== auth.getUser()?.id) {
           <button
-            class="p-[9px] text-danger"
+            class="p-2.25 text-danger"
             [attr.aria-label]="'Eliminar ' + u.username"
             title="Eliminar"
             (click)="error.set(''); deleting.set(u)"

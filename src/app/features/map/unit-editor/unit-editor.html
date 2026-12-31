@@ -1,23 +1,25 @@
 @let draft = unit();
 <div class="modal-overlay">
-  <form
-    class="panel editor gap-3.5"
-    #edit="ngForm"
-    (ngSubmit)="edit.valid && save.emit(draft)"
-    (keydown.escape)="!saving() && cancel.emit()"
-  >
+  <form class="panel editor gap-3.5" #edit="ngForm" (ngSubmit)="edit.valid && save.emit(draft)">
     <h1 class="flex items-center gap-3">
       <app-unit-symbol [type]="draft.type" [affiliation]="draft.affiliation" />
       {{ draft.id ? 'Editar unidad' : 'Nueva unidad' }}
     </h1>
     <label
-      >Nombre<input name="name" required maxlength="60" pattern=".*\S.*" [(ngModel)]="draft.name"
+      >Nombre<input
+        #nameField
+        name="name"
+        required
+        maxlength="60"
+        pattern=".*\S.*"
+        [(ngModel)]="draft.name"
     /></label>
     <div class="grid grid-cols-2 gap-3.5">
       <label
         >Afiliación<select name="affiliation" [(ngModel)]="draft.affiliation">
-          <option value="friendly">Aliada</option>
-          <option value="hostile">Enemiga</option>
+          @for (option of affiliationOptions; track option[0]) {
+            <option [value]="option[0]">{{ option[1] }}</option>
+          }
         </select></label
       >
       <label

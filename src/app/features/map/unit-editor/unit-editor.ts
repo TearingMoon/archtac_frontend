@@ -1,5 +1,6 @@
+import { affiliationOptions } from '../../../shared/affiliations';
 import { UnitSymbol } from '../../../shared/components/unit-symbol/unit-symbol';
-import { Component, input, output } from '@angular/core';
+import { ElementRef, viewChild, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideCrosshair } from '@lucide/angular';
 import { Unit, states } from '../../../services/operations';
@@ -9,6 +10,10 @@ import { Unit, states } from '../../../services/operations';
   templateUrl: './unit-editor.html',
 })
 export class UnitEditor {
+  private nameField = viewChild.required<ElementRef<HTMLInputElement>>('nameField');
+  ngAfterViewInit() {
+    this.nameField().nativeElement.focus({ preventScroll: true });
+  }
   readonly types = [
     'Infantería',
     'Blindados',
@@ -17,6 +22,7 @@ export class UnitEditor {
     'Sanidad',
     'Logística',
   ];
+  readonly affiliationOptions = affiliationOptions;
   readonly states = states;
   readonly unit = input.required<Unit>();
   readonly saving = input(false);

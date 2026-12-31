@@ -1,13 +1,13 @@
 <div
   class="absolute top-4 left-4 z-3 w-[min(390px,calc(100%-90px))] max-[500px]:top-2.5 max-[500px]:left-2.5 max-[500px]:w-[calc(100%-68px)]"
-  (keydown.escape)="clearSearch()"
 >
   <form
-    class="panel flex items-center pl-[13px] text-dim focus-within:border-accent max-[500px]:pl-2"
+    class="panel flex items-center pl-3.25 text-dim focus-within:border-accent max-[500px]:pl-2"
     (ngSubmit)="search()"
   >
     <svg lucideSearch></svg>
     <input
+      #field
       class="border-0 bg-transparent p-3 text-ink outline-none max-[500px]:px-1.5 max-[500px]:text-caption"
       type="search"
       name="query"
@@ -18,7 +18,7 @@
       (ngModelChange)="resetResults()"
     />
     <button
-      class="w-[46px] self-stretch border-l border-line text-[21px] text-ink"
+      class="w-11.5 self-stretch border-l border-line text-[21px] text-ink"
       aria-label="Buscar"
       [disabled]="pending"
     >

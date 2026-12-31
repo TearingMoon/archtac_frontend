@@ -30,7 +30,9 @@ export class MapCanvas {
   readonly units = input.required<Unit[]>();
   readonly selected = input<Unit>();
   readonly placing = input(false);
+  readonly zoomTo = output<Unit>();
   readonly choose = output<Unit>();
+  readonly createAt = output<{ x: number; y: number }>();
   readonly picked = output<{ x: number; y: number }>();
   readonly dismiss = output<void>();
   layers = false;
@@ -47,8 +49,9 @@ export class MapCanvas {
   ngAfterViewInit() {
     const map = (this.map = L.map(this.surface().nativeElement, {
       zoomControl: false,
+      doubleClickZoom: false,
       zoomAnimation: false,
-      minZoom: 2,
+      minZoom: 1,
       maxZoom: 19,
       worldCopyJump: true,
     }));
@@ -71,11 +74,14 @@ export class MapCanvas {
       this.zoom = map.getZoom();
       this.cd.markForCheck();
     });
+    map.on('dblclick', (e: L.LeafletMouseEvent) => {
+      if (!this.placing()) this.createAt.emit(this.coordinates(e.latlng));
+    });
     map.on('click', (e: L.LeafletMouseEvent) => {
+      this.focusSurface();
       this.layers = false;
       if (this.placing()) {
-        const point = e.latlng.wrap();
-        this.picked.emit({ x: +point.lng.toFixed(5), y: +point.lat.toFixed(5) });
+        this.picked.emit(this.coordinates(e.latlng));
       } else this.dismiss.emit();
       this.cd.markForCheck();
     });
@@ -102,16 +108,20 @@ export class MapCanvas {
   clearPin() {
     this.pin?.remove();
     this.destination = undefined;
+    this.cd.markForCheck();
   }
 
-  centerPoint() {
-    const p = this.map.getCenter().wrap();
+  coordinates(location = this.map.getCenter()) {
+    const p = location.wrap();
     return { x: +p.lng.toFixed(5), y: Math.min(85.0511, Math.max(-85.0511, +p.lat.toFixed(5))) };
+  }
+  focusSurface() {
+    this.surface().nativeElement.focus({ preventScroll: true });
   }
   focus(u: Unit) {
     this.clearPin();
     this.layers = false;
-    this.map.setView([u.y, u.x], 15, { animate: false });
+    this.map.setView([u.y, u.x], Math.max(15, this.map.getZoom()), { animate: false });
     this.cd.markForCheck();
   }
   show(place: Place) {

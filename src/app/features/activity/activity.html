@@ -1,4 +1,4 @@
-<main class="mx-auto max-w-[1100px] px-[22px] py-9">
+<main class="mx-auto max-w-275 px-5.5 py-9">
   <h1 class="mb-6">Actividad</h1>
   @if (ops.error()) {
     <button (click)="ops.load(true)">{{ ops.error() }} Reintentar</button>
@@ -7,7 +7,7 @@
   } @else {
     @for (event of ops.events(); track $index) {
       <article
-        class="grid grid-cols-[180px_110px_1fr_120px] gap-3.5 border-b border-line bg-panel p-4 text-ui wrap-anywhere max-[720px]:grid-cols-1 max-[720px]:gap-[7px]"
+        class="grid grid-cols-[180px_110px_1fr_120px] gap-3.5 border-b border-line bg-panel p-4 text-ui wrap-anywhere max-[720px]:grid-cols-1 max-[720px]:gap-1.75"
       >
         <time class="font-mono text-dim"
           >{{ event.time | date: 'dd/MM/yyyy HH:mm:ss' : 'UTC' }} UTC</time

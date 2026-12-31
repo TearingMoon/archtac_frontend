@@ -13,18 +13,26 @@
         [style.left.px]="point(u).x"
         [style.top.px]="point(u).y"
         (click)="choose.emit(u)"
+        (dblclick)="zoomTo.emit(u)"
+        [attr.aria-label]="u.name"
+        [style.--symbol-size]="zoom <= 3 ? '18px' : null"
         [disabled]="placing()"
       >
         <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
         <b
-          class="absolute top-[calc(100%+4px)] flex items-center gap-1.5 bg-[#171b1fed] px-1.5 py-[3px] font-mono text-caption font-normal whitespace-nowrap text-[#e5e9ec] group-aria-pressed:top-[calc(100%+7px)] group-aria-pressed:bg-[#dce7eb] group-aria-pressed:text-[#13181a] max-[580px]:px-1 max-[580px]:py-0.5 max-[580px]:text-[10px]"
+          [class]="
+            zoom <= 3
+              ? 'invisible group-hover:visible group-focus-visible:visible group-aria-pressed:visible'
+              : ''
+          "
+          class="absolute top-[calc(100%+4px)] flex items-center gap-1.5 bg-[#171b1fed] px-1.5 py-0.75 font-mono text-caption font-normal whitespace-nowrap text-[#e5e9ec] group-aria-pressed:top-[calc(100%+7px)] group-aria-pressed:bg-[#dce7eb] group-aria-pressed:text-[#13181a] max-[580px]:px-1 max-[580px]:py-0.5 max-[580px]:text-[10px]"
           ><i class="status-dot"></i>{{ u.name }}</b
         >
       </button>
     }
   </div>
   <div
-    class="absolute bottom-0 left-0 bg-base/90 px-[9px] py-1 font-mono text-fine text-[#c6ced1] max-[580px]:hidden"
+    class="absolute bottom-0 left-0 bg-base/90 px-2.25 py-1 font-mono text-fine text-[#c6ced1] max-[580px]:hidden"
   >
     {{ center }} <b class="ml-2.5">Z{{ zoom }}</b>
   </div>
@@ -33,20 +41,20 @@
   }
   @if (destination && !placing()) {
     <button
-      class="panel absolute bottom-8 left-1/2 w-[min(420px,90%)] -translate-x-1/2 p-[13px]"
+      class="panel absolute bottom-8 left-1/2 w-[min(420px,90%)] -translate-x-1/2 p-3.25"
       (click)="clearPin()"
     >
       {{ destination.display_name }} <svg lucideX></svg>
     </button>
   }
   <div class="absolute top-4 right-4 grid max-[580px]:top-2.5 max-[580px]:right-2.5">
-    <button class="map-tool mb-[9px]" title="Capas" (click)="layers = !layers">
+    <button class="map-tool mb-2.25" title="Capas" (click)="layers = !layers">
       <svg lucideLayers></svg>
     </button>
     <button class="map-tool" title="Acercar" [disabled]="zoom >= 19" (click)="map.zoomIn()">
       <svg lucidePlus></svg>
     </button>
-    <button class="map-tool mb-[9px]" title="Alejar" [disabled]="zoom <= 2" (click)="map.zoomOut()">
+    <button class="map-tool mb-2.25" title="Alejar" [disabled]="zoom <= 1" (click)="map.zoomOut()">
       <svg lucideMinus></svg>
     </button>
     <button class="map-tool" title="Encuadrar unidades" (click)="overview()">
@@ -54,13 +62,13 @@
     </button>
   </div>
   @if (layers) {
-    <div class="panel absolute top-4 right-[60px] grid gap-[13px] p-3.5 text-ui">
+    <div class="panel absolute top-4 right-15 grid gap-3.25 p-3.5 text-ui">
       <label><input class="align-middle" type="checkbox" [(ngModel)]="light" /> Mapa claro</label
       ><button (click)="map.fitWorld(); layers = false">Vista mundial</button>
     </div>
   }
   <div
-    class="absolute right-[23px] bottom-[38px] text-center font-mono text-caption text-white drop-shadow-[0_1px_2px_black] max-[580px]:hidden"
+    class="absolute right-5.75 bottom-9.5 text-center font-mono text-caption text-white drop-shadow-[0_1px_2px_black] max-[580px]:hidden"
   >
     N<svg class="h-6 w-5" viewBox="0 0 24 28">
       <path fill="currentColor" d="M12 0L23 27 12 21 1 27Z" />

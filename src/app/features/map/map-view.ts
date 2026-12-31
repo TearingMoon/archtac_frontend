@@ -9,6 +9,7 @@ import { UnitList } from './unit-list/unit-list';
 import { UnitDetail } from './unit-detail/unit-detail';
 import { UnitEditor } from './unit-editor/unit-editor';
 @Component({
+  host: { '(document:keydown.escape)': 'escape()' },
   providers: [Operations],
   imports: [ConfirmDelete, MapCanvas, MapSearch, UnitList, UnitDetail, UnitEditor, LucideUsers],
   templateUrl: './map-view.html',
@@ -22,7 +23,49 @@ export class MapView {
   filter = -1;
   affiliation = '';
   deleting?: Unit;
-  create() {
+  private initialDraft?: Unit;
+  escape() {
+    if (this.deleting || this.saving) return;
+    if (this.placing) {
+      this.placing = false;
+      return;
+    }
+    if (this.draft) {
+      const initial = this.initialDraft;
+      if (
+        this.draft.id ||
+        (initial &&
+          (Object.keys(initial) as (keyof Unit)[]).every(
+            (key) => this.draft?.[key] === initial[key],
+          ))
+      ) {
+        this.draft = undefined;
+        this.canvas().focusSurface();
+      }
+      return;
+    }
+    this.list = false;
+    this.search().clearSearch();
+  }
+  typeToSearch(event: KeyboardEvent) {
+    if (
+      this.draft ||
+      this.deleting ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      !/[\p{L}\p{N}]/u.test(event.key) ||
+      event.key.length !== 1
+    )
+      return;
+    event.preventDefault();
+    this.search().startTyping(event.key);
+  }
+  create(point = this.canvas().coordinates()) {
+    if (this.draft || this.deleting) return;
+    this.search().clearSearch();
     this.list = false;
     this.saveError = '';
     this.draft = {
@@ -32,8 +75,9 @@ export class MapView {
       color: '#a9c7d6',
       affiliation: 'friendly',
       status: 0,
-      ...this.canvas().centerPoint(),
+      ...point,
     };
+    this.initialDraft = { ...this.draft };
   }
   async remove(target: Unit) {
     if (this.saving) return;
@@ -78,6 +122,10 @@ export class MapView {
     this.list = false;
     if (this.filter !== u.status) this.filter = -1;
     if (this.affiliation !== u.affiliation) this.affiliation = '';
+    this.canvas().clearPin();
+  }
+  locate(u: Unit) {
+    this.select(u);
     this.canvas().focus(u);
   }
   show(place: Place) {

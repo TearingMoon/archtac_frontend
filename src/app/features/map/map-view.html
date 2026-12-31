@@ -1,6 +1,5 @@
 <main
   class="grid h-[calc(100dvh-var(--spacing-bar))] grid-cols-[clamp(280px,23vw,324px)_1fr] max-[780px]:grid-cols-1"
-  (keydown.escape)="list = false; placing = false; search().clearSearch()"
 >
   <app-unit-list
     class="min-h-0 border-r border-line bg-base max-[780px]:absolute max-[780px]:top-bar max-[780px]:bottom-0 max-[780px]:left-0 max-[780px]:z-5 max-[780px]:w-[min(310px,100%)]"
@@ -12,19 +11,23 @@
     (filterAffiliation)="affiliation = $event; selected = undefined"
     (create)="create()"
     (choose)="select($event)"
+    (zoomTo)="locate($event)"
     (changeFilter)="filter = $event; selected = undefined"
     (close)="list = false"
   />
   <section class="relative isolate min-w-0">
     <app-map-canvas
+      (keydown)="typeToSearch($event)"
       [units]="visible"
       [selected]="selected"
       [placing]="placing"
       (choose)="select($event)"
+      (zoomTo)="locate($event)"
       (dismiss)="search().clearSearch()"
+      (createAt)="create($event)"
       (picked)="position($event)"
     />
-    <app-map-search (unit)="select($event)" (place)="show($event)" />
+    <app-map-search (unit)="locate($event)" (place)="show($event)" />
     @if (ops.error()) {
       <button class="warning" (click)="load()">{{ ops.error() }} Reintentar</button>
     }

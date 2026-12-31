@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectorRef, output } from '@angular/core';
+import { ElementRef, viewChild, Component, inject, ChangeDetectorRef, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideSearch } from '@lucide/angular';
 import { Operations, Unit } from '../../../services/operations';
@@ -13,6 +13,13 @@ export class MapSearch {
   readonly place = output<Place>();
   private ops = inject(Operations);
   private cd = inject(ChangeDetectorRef);
+  private field = viewChild.required<ElementRef<HTMLInputElement>>('field');
+  startTyping(key: string) {
+    this.resetResults();
+    this.query += key;
+    this.field().nativeElement.focus({ preventScroll: true });
+    this.cd.markForCheck();
+  }
   query = '';
   private request = 0;
   private geo = inject(Geocoder);
