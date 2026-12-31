@@ -1,6 +1,10 @@
-<main class="workspace" (keydown.escape)="list = false; placing = false; search().clearSearch()">
+<main
+  class="grid h-[calc(100dvh-var(--spacing-bar))] grid-cols-[clamp(280px,23vw,324px)_1fr] max-[780px]:grid-cols-1"
+  (keydown.escape)="list = false; placing = false; search().clearSearch()"
+>
   <app-unit-list
-    [class.open]="list"
+    class="min-h-0 border-r border-line bg-base max-[780px]:absolute max-[780px]:top-bar max-[780px]:bottom-0 max-[780px]:left-0 max-[780px]:z-5 max-[780px]:w-[min(310px,100%)]"
+    [class]="list ? '' : 'max-[780px]:hidden'"
     [units]="visible"
     [selected]="selected"
     [filter]="filter"
@@ -11,7 +15,7 @@
     (changeFilter)="filter = $event; selected = undefined"
     (close)="list = false"
   />
-  <section class="viewport">
+  <section class="relative isolate min-w-0">
     <app-map-canvas
       [units]="visible"
       [selected]="selected"
@@ -28,11 +32,17 @@
       <span class="warning">Cargando unidades…</span>
     }
     @if (placing) {
-      <button class="notice panel" (click)="placing = false">
+      <button
+        class="panel absolute bottom-9.5 left-1/2 -translate-x-1/2 p-3.5 whitespace-nowrap"
+        (click)="placing = false"
+      >
         Selecciona una posición · Cancelar
       </button>
     } @else {
-      <button class="mobile panel toggle" (click)="list = true">
+      <button
+        class="panel absolute top-16.5 left-3 hidden p-2.5 max-[780px]:flex"
+        (click)="list = true"
+      >
         <svg lucideUsers></svg> Unidades
       </button>
       @if (selected; as unit) {

@@ -7,7 +7,6 @@ import { Geocoder, Place } from '../../../services/geocoder';
   selector: 'app-map-search',
   imports: [FormsModule, LucideSearch],
   templateUrl: './map-search.html',
-  styleUrl: './map-search.css',
 })
 export class MapSearch {
   readonly unit = output<Unit>();

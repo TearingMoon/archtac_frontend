@@ -9,7 +9,7 @@ for (const hostile of [false, true]) {
     const sidc = (hostile ? 'SHGP' : 'SFGP') + code.padEnd(11, '-');
     const symbol = new ms.Symbol(sidc, {
       size: 36,
-      fillColor: hostile ? '#e4a39c' : '#a9c7d6',
+      fillColor: hostile ? '#FF8080' : '#80E0FF',
       strokeWidth: 5,
     });
     if (!symbol.isValid()) throw new Error('Invalid APP-6 SIDC ' + sidc);

@@ -1,13 +1,18 @@
-<aside>
-  <div class="heading">
+<aside class="flex h-full flex-col">
+  <div class="flex items-center gap-2.5 px-4 pt-[18px] pb-3.5">
     <h1>Unidades</h1>
-    <span>{{ units().length }}</span>
-    <button class="add" (click)="create.emit()">+ Nueva unidad</button
-    ><button class="mobile" (click)="close.emit()" aria-label="Cerrar lista">
+    <span class="font-mono text-ui text-dim">{{ units().length }}</span>
+    <button
+      class="ml-auto border border-line p-1.5 text-caption text-accent"
+      (click)="create.emit()"
+    >
+      + Nueva unidad</button
+    ><button class="hidden max-[780px]:flex" (click)="close.emit()" aria-label="Cerrar lista">
       <svg lucideX></svg>
     </button>
   </div>
   <select
+    class="mx-3.5 mb-3.5 w-auto bg-panel p-2 text-[#ccd4d7] [&+select]:-mt-1.5"
     aria-label="Filtrar por estado"
     [value]="filter()"
     (change)="changeFilter.emit(+$any($event.target).value)"
@@ -18,6 +23,7 @@
     }
   </select>
   <select
+    class="mx-3.5 mb-3.5 w-auto bg-panel p-2 text-[#ccd4d7] [&+select]:-mt-1.5"
     aria-label="Filtrar por afiliación"
     [value]="affiliation()"
     (change)="filterAffiliation.emit($any($event.target).value)"
@@ -26,23 +32,25 @@
     <option value="friendly">Aliadas</option>
     <option value="hostile">Enemigas</option>
   </select>
-  <div class="roster">
+  <div class="overflow-auto border-t border-line [scrollbar-width:thin]">
     @for (u of units(); track u.id) {
       <button
-        class="unit"
+        class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] gap-3 border-b border-[#303638] px-4 py-[15px] text-left aria-pressed:bg-[#303a40] aria-pressed:shadow-[inset_3px_0_var(--color-accent)]"
         [attr.aria-pressed]="selected()?.id === u.id"
         (click)="choose.emit(u)"
         [attr.data-state]="u.status"
       >
         <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
-        <span
+        <span class="wrap-anywhere"
           ><b>{{ u.name }}</b
-          ><small>{{ u.type }}</small></span
+          ><small class="mt-1">{{ u.type }}</small></span
         >
-        <span class="state"><i></i>{{ states[u.status] }}</span>
+        <span class="flex items-center gap-[7px] text-fine text-[#c3ccd0]"
+          ><i class="status-dot"></i>{{ states[u.status] }}</span
+        >
       </button>
     } @empty {
-      <p>Sin resultados</p>
+      <p class="p-4 text-dim">Sin resultados</p>
     }
   </div>
 </aside>

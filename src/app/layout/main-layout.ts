@@ -15,7 +15,6 @@ import { AuthService } from '../services/auth/auth.service';
     LucideUsers,
     LucideChevronDown,
   ],
-  styleUrl: './main-layout.css',
   templateUrl: './main-layout.html',
 })
 export class MainLayout {

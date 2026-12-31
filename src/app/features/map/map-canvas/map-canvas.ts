@@ -25,7 +25,6 @@ import { UnitSymbol } from '../../../shared/components/unit-symbol/unit-symbol';
     LucideX,
   ],
   templateUrl: './map-canvas.html',
-  styleUrl: './map-canvas.css',
 })
 export class MapCanvas {
   readonly units = input.required<Unit[]>();

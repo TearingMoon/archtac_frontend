@@ -1,24 +1,28 @@
-<main>
-  <div class="toolbar">
+<main class="mx-auto max-w-[1000px] px-[18px] py-8">
+  <div class="flex items-center gap-3">
     <h1>Operadores</h1>
-    <span>{{ filtered.length }}</span>
-    <button class="primary" [disabled]="busy()" (click)="edit()">+ Nuevo operador</button>
+    <span class="text-dim">{{ filtered.length }}</span>
+    <button class="primary ml-auto" [disabled]="busy()" (click)="edit()">+ Nuevo operador</button>
   </div>
   <input
-    class="query"
+    class="my-[18px] max-w-[360px]"
     type="search"
     placeholder="Buscar por nombre o correo"
     aria-label="Buscar operadores"
     [(ngModel)]="query"
   />
   @if (error() && !editing() && !deleting()) {
-    <p role="alert">{{ error() }} <button (click)="load()">Recargar</button></p>
+    <p class="py-3.5" role="alert">{{ error() }} <button (click)="load()">Recargar</button></p>
   }
-  <div class="row heading">
+  <div
+    class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-[15px] border-b border-line px-4 py-3 wrap-anywhere text-caption text-dim max-[680px]:hidden"
+  >
     <span>Usuario</span><span>Correo</span><span>Rol</span><span>Acciones</span>
   </div>
   @for (u of filtered; track u.id) {
-    <div class="row">
+    <div
+      class="grid grid-cols-[1fr_2fr_1fr_90px] items-center gap-[15px] border-b border-line px-4 py-3 wrap-anywhere bg-panel text-ui max-[680px]:grid-cols-[1fr_auto] max-[680px]:gap-1.5 max-[680px]:[&>span]:col-start-1 max-[680px]:[&>span]:text-dim"
+    >
       <b
         >{{ u.username }}
         @if (u.id === auth.getUser()?.id) {
@@ -26,13 +30,18 @@
         }</b
       ><span>{{ u.email }}</span
       ><span>{{ u.role === 'admin' ? 'Administrador' : 'Operador' }}</span>
-      <div>
-        <button [attr.aria-label]="'Editar ' + u.username" title="Editar" (click)="edit(u)">
+      <div class="max-[680px]:col-start-2 max-[680px]:row-span-3 max-[680px]:row-start-1">
+        <button
+          class="p-[9px]"
+          [attr.aria-label]="'Editar ' + u.username"
+          title="Editar"
+          (click)="edit(u)"
+        >
           <svg lucideSquarePen></svg>
         </button>
         @if (u.id !== auth.getUser()?.id) {
           <button
-            class="remove"
+            class="p-[9px] text-danger"
             [attr.aria-label]="'Eliminar ' + u.username"
             title="Eliminar"
             (click)="error.set(''); deleting.set(u)"
@@ -43,11 +52,11 @@
       </div>
     </div>
   } @empty {
-    <p>{{ busy() ? 'Cargando operadores…' : 'Sin resultados' }}</p>
+    <p class="py-3.5">{{ busy() ? 'Cargando operadores…' : 'Sin resultados' }}</p>
   }
 </main>
 @if (editing(); as u) {
-  <div class="shade">
+  <div class="modal-overlay">
     <form class="editor panel" ngNativeValidate (keydown.escape)="close()" (ngSubmit)="save()">
       <h1>{{ u.id ? 'Editar operador' : 'Nuevo operador' }}</h1>
       <label
@@ -76,11 +85,11 @@
           [(ngModel)]="u.password"
       /></label>
       @if (error()) {
-        <p role="alert">{{ error() }}</p>
+        <p class="py-3.5" role="alert">{{ error() }}</p>
       }
-      <div class="toolbar">
+      <div class="flex items-center gap-3">
         <button type="button" (click)="close()">Cancelar</button
-        ><button class="primary" [disabled]="busy()">Guardar</button>
+        ><button class="primary ml-auto" [disabled]="busy()">Guardar</button>
       </div>
     </form>
   </div>

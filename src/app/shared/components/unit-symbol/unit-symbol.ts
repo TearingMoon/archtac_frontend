@@ -9,10 +9,8 @@ const codes = new Map([
 ]);
 @Component({
   selector: 'app-unit-symbol',
-  template: '<img [src]="source()" [alt]="label()" draggable="false">',
-  styles: [
-    ':host{display:block;width:var(--symbol-size,32px);flex:none}img{width:100%;height:auto}',
-  ],
+  template: '<img class="w-full h-auto" [src]="source()" [alt]="label()" draggable="false">',
+  host: { class: 'block w-[var(--symbol-size,32px)] flex-none' },
 })
 export class UnitSymbol {
   readonly affiliation = input<'friendly' | 'hostile'>('friendly');

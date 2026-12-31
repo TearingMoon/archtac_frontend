@@ -7,7 +7,6 @@ import { Unit, states } from '../../../services/operations';
   selector: 'app-unit-editor',
   imports: [UnitSymbol, FormsModule, LucideCrosshair],
   templateUrl: './unit-editor.html',
-  styleUrl: './unit-editor.css',
 })
 export class UnitEditor {
   readonly types = [

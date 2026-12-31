@@ -1,7 +1,14 @@
-<div class="finder" (keydown.escape)="clearSearch()">
-  <form class="search" (ngSubmit)="search()">
+<div
+  class="absolute top-4 left-4 z-3 w-[min(390px,calc(100%-90px))] max-[500px]:top-2.5 max-[500px]:left-2.5 max-[500px]:w-[calc(100%-68px)]"
+  (keydown.escape)="clearSearch()"
+>
+  <form
+    class="panel flex items-center pl-[13px] text-dim focus-within:border-accent max-[500px]:pl-2"
+    (ngSubmit)="search()"
+  >
     <svg lucideSearch></svg>
     <input
+      class="border-0 bg-transparent p-3 text-ink outline-none max-[500px]:px-1.5 max-[500px]:text-caption"
       type="search"
       name="query"
       autocomplete="off"
@@ -10,18 +17,33 @@
       [(ngModel)]="query"
       (ngModelChange)="resetResults()"
     />
-    <button aria-label="Buscar" [disabled]="pending">→</button>
+    <button
+      class="w-[46px] self-stretch border-l border-line text-[21px] text-ink"
+      aria-label="Buscar"
+      [disabled]="pending"
+    >
+      →
+    </button>
   </form>
   @if (query.trim()) {
-    <div class="results" aria-live="polite">
+    <div class="panel max-h-[40vh] overflow-auto divide-y divide-line" aria-live="polite">
       @for (u of matches; track u.id) {
-        <button (click)="unit.emit(u)"><b>Unidad</b>{{ u.name }} · {{ u.type }}</button>
+        <button class="w-full justify-start px-3.5 py-3 text-left" (click)="unit.emit(u)">
+          <b class="text-fine text-dim">Unidad</b>{{ u.name }} · {{ u.type }}
+        </button>
       }
       @for (r of results; track $index) {
-        <button (click)="place.emit(r); clearSearch()"><b>Lugar</b>{{ r.display_name }}</button>
+        <button
+          class="w-full justify-start px-3.5 py-3 text-left"
+          (click)="place.emit(r); clearSearch()"
+        >
+          <b class="text-fine text-dim">Lugar</b>{{ r.display_name }}
+        </button>
       }
       @if (!results.length) {
-        <p>{{ pending ? 'Buscando…' : message || 'Intro para buscar · © OpenStreetMap' }}</p>
+        <p class="px-3.5 py-3 text-fine text-dim">
+          {{ pending ? 'Buscando…' : message || 'Intro para buscar · © OpenStreetMap' }}
+        </p>
       }
     </div>
   }

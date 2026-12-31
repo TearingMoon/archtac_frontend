@@ -1,6 +1,6 @@
-<main class="auth">
+<main class="grid min-h-dvh place-items-center bg-[#171a1c] py-5">
   <form class="editor panel" ngNativeValidate (ngSubmit)="submit()">
-    <div class="brand"><app-logo-component /> ArchTac <b>C3</b></div>
+    <div class="brand border-b border-line pb-[18px]"><app-logo-component /> ArchTac <b>C3</b></div>
     <h1>{{ action === 'login' ? 'Iniciar sesión' : 'Crear operador' }}</h1>
     @if (action !== 'login') {
       <small>Las cuentas de operador pueden gestionar todas las unidades del mapa.</small>
@@ -50,8 +50,10 @@
     >
       {{ action === 'login' ? 'Entrar' : 'Registrar y entrar' }}
     </button>
-    <a class="on" [routerLink]="action === 'login' ? '/auth/register' : '/auth/login'">{{
-      action === 'login' ? 'Crear operador' : 'Ya tengo cuenta'
-    }}</a>
+    <a
+      class="p-1.5 text-accent"
+      [routerLink]="action === 'login' ? '/auth/register' : '/auth/login'"
+      >{{ action === 'login' ? 'Crear operador' : 'Ya tengo cuenta' }}</a
+    >
   </form>
 </main>

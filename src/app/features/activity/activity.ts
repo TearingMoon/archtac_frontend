@@ -5,7 +5,6 @@ import { Operations } from '../../services/operations';
   providers: [Operations],
   imports: [DatePipe],
   templateUrl: './activity.html',
-  styleUrl: './activity.css',
 })
 export class Activity {
   ops = inject(Operations);

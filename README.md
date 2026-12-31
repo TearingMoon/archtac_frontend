@@ -14,6 +14,10 @@ Con PostgreSQL y la API de archtac_backend en marcha, ejecuta `npm ci` y `npm st
 - `services` incluye autenticación, operaciones de la API y geocodificación.
 - `shared/components` contiene el logotipo y unit-symbol.
 
+## Estilos
+
+Las plantillas usan utilidades de Tailwind CSS 4. En `src/styles.css`, `@theme` define la paleta, las fuentes y las medidas comunes. Usa `@layer components` para patrones compartidos como `.panel`, `.primary` y `.editor`. Los selectores específicos de Leaflet se mantienen globales porque la biblioteca crea esos elementos fuera de las plantillas de Angular.
+
 ## Simbología
 
 Ejecuta `npm run symbols` para regenerar los SVG de public/symbols con milsymbol. El generador usa APP-6 y genera unidades terrestres aliadas y enemigas. El estado operativo se indica por separado. Para añadir un tipo, registra su código en scripts/generate-symbols.mjs y su nombre en shared/components/unit-symbol/unit-symbol.ts. Guarda los SVG generados junto al cambio.

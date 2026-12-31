@@ -1,27 +1,42 @@
-<header>
-  <div class="brand"><app-logo-component />ArchTac <b>C3</b></div>
-  <nav>
-    <a routerLink="/workspace/map" routerLinkActive="active"><svg lucideMap></svg>Mapa táctico</a>
-    <a routerLink="/workspace/activity" routerLinkActive="active"
+<header
+  class="relative z-10 flex h-bar items-center gap-6 border-b border-line px-5 max-[1000px]:gap-2 max-[1000px]:px-2.5 max-[440px]:gap-0.5 max-[440px]:px-1.5"
+>
+  <div class="brand max-[690px]:text-[15px] max-[440px]:gap-0 max-[440px]:text-[0px]">
+    <app-logo-component />ArchTac <b class="max-[690px]:hidden">C3</b>
+  </div>
+  <nav class="flex h-full items-center max-[690px]:[&_svg]:hidden">
+    <a class="nav-link" routerLink="/workspace/map" routerLinkActive="active"
+      ><svg lucideMap></svg>Mapa táctico</a
+    >
+    <a class="nav-link" routerLink="/workspace/activity" routerLinkActive="active"
       ><svg lucideScrollText></svg>Actividad</a
     >
     @if (auth.isAdmin()) {
-      <a routerLink="/workspace/admin" routerLinkActive="active"
+      <a class="nav-link" routerLink="/workspace/admin" routerLinkActive="active"
         ><svg lucideUsers></svg>Operadores</a
       >
     }
   </nav>
-  <div class="clock">
+  <div class="ml-auto font-mono text-ui max-[1000px]:hidden">
     <span>{{ time() }} UTC</span>
   </div>
-  <button class="profile" (click)="menu = !menu" [attr.aria-expanded]="menu">
-    <span>{{ operator() }}</span><svg lucideChevronDown></svg>
+  <button
+    class="border-l border-line py-1.5 pl-[18px] max-[1000px]:ml-auto max-[690px]:p-2.5 max-[440px]:p-[5px]"
+    aria-label="Menú de usuario"
+    (click)="menu = !menu"
+    [attr.aria-expanded]="menu"
+  >
+    <span class="max-w-[120px] truncate max-[690px]:hidden">{{ operator() }}</span><svg
+      lucideChevronDown
+    ></svg>
   </button>
   @if (menu) {
-    <div class="popover">
-      <span>{{ auth.isAdmin() ? 'Administrador' : 'Operador' }}</span><button
-        (click)="auth.logout()"
-      >
+    <div
+      class="absolute top-[calc(100%-1px)] right-3 grid min-w-40 gap-2.5 border border-line bg-panel p-3"
+    >
+      <span class="text-caption text-dim">{{
+        auth.isAdmin() ? 'Administrador' : 'Operador'
+      }}</span><button class="border-t border-line p-2" (click)="auth.logout()">
         Cerrar sesión
       </button>
     </div>

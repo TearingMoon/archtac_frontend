@@ -6,7 +6,6 @@ import { UnitSymbol } from '../../../shared/components/unit-symbol/unit-symbol';
   selector: 'app-unit-detail',
   imports: [UnitSymbol, LucideSquarePen, LucideX],
   templateUrl: './unit-detail.html',
-  styleUrl: './unit-detail.css',
 })
 export class UnitDetail {
   readonly states = states;

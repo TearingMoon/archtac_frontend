@@ -1,50 +1,68 @@
-<section class="map" [class.placing]="placing()" [class.light-map]="light">
-  <div #surface class="surface"></div>
-  <div class="markers">
+<section class="map absolute inset-0 isolate overflow-hidden" [class.light-map]="light">
+  <div
+    #surface
+    class="absolute inset-0 isolate overflow-hidden bg-[#282f32]"
+    [class.cursor-crosshair]="placing()"
+  ></div>
+  <div class="pointer-events-none absolute inset-0 isolate overflow-hidden">
     @for (u of units(); track u.id) {
       <button
-        class="marker"
+        class="marker group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 shadow-[0_0_0_1px_#ffffff80] outline-offset-3 outline-[#eff6f8] [--symbol-size:37px] hover:z-1 hover:outline-2 disabled:pointer-events-none aria-pressed:z-1 aria-pressed:outline-2 max-[580px]:[--symbol-size:27px]"
         [attr.data-state]="u.status"
-        [class.focused]="selected()?.id === u.id"
+        [attr.aria-pressed]="selected()?.id === u.id"
         [style.left.px]="point(u).x"
         [style.top.px]="point(u).y"
         (click)="choose.emit(u)"
         [disabled]="placing()"
       >
         <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
-        <b><i></i>{{ u.name }}</b>
+        <b
+          class="absolute top-[calc(100%+4px)] flex items-center gap-1.5 bg-[#171b1fed] px-1.5 py-[3px] font-mono text-caption font-normal whitespace-nowrap text-[#e5e9ec] group-aria-pressed:top-[calc(100%+7px)] group-aria-pressed:bg-[#dce7eb] group-aria-pressed:text-[#13181a] max-[580px]:px-1 max-[580px]:py-0.5 max-[580px]:text-[10px]"
+          ><i class="status-dot"></i>{{ u.name }}</b
+        >
       </button>
     }
   </div>
-  <div class="readout">
-    {{ center }} <b>Z{{ zoom }}</b>
+  <div
+    class="absolute bottom-0 left-0 bg-base/90 px-[9px] py-1 font-mono text-fine text-[#c6ced1] max-[580px]:hidden"
+  >
+    {{ center }} <b class="ml-2.5">Z{{ zoom }}</b>
   </div>
   @if (tileError) {
     <div class="warning">No se pudo cargar parte del mapa. Comprueba tu conexión.</div>
   }
   @if (destination && !placing()) {
-    <button class="destination panel" (click)="clearPin()">
+    <button
+      class="panel absolute bottom-8 left-1/2 w-[min(420px,90%)] -translate-x-1/2 p-[13px]"
+      (click)="clearPin()"
+    >
       {{ destination.display_name }} <svg lucideX></svg>
     </button>
   }
-  <div class="tools">
-    <button title="Capas" (click)="layers = !layers"><svg lucideLayers></svg></button>
-    <button title="Acercar" [disabled]="zoom >= 19" (click)="map.zoomIn()">
+  <div class="absolute top-4 right-4 grid max-[580px]:top-2.5 max-[580px]:right-2.5">
+    <button class="map-tool mb-[9px]" title="Capas" (click)="layers = !layers">
+      <svg lucideLayers></svg>
+    </button>
+    <button class="map-tool" title="Acercar" [disabled]="zoom >= 19" (click)="map.zoomIn()">
       <svg lucidePlus></svg>
     </button>
-    <button title="Alejar" [disabled]="zoom <= 2" (click)="map.zoomOut()">
+    <button class="map-tool mb-[9px]" title="Alejar" [disabled]="zoom <= 2" (click)="map.zoomOut()">
       <svg lucideMinus></svg>
     </button>
-    <button title="Encuadrar unidades" (click)="overview()"><svg lucideLocateFixed></svg></button>
+    <button class="map-tool" title="Encuadrar unidades" (click)="overview()">
+      <svg lucideLocateFixed></svg>
+    </button>
   </div>
   @if (layers) {
-    <div class="layers panel">
-      <label><input type="checkbox" [(ngModel)]="light" /> Mapa claro</label
+    <div class="panel absolute top-4 right-[60px] grid gap-[13px] p-3.5 text-ui">
+      <label><input class="align-middle" type="checkbox" [(ngModel)]="light" /> Mapa claro</label
       ><button (click)="map.fitWorld(); layers = false">Vista mundial</button>
     </div>
   }
-  <div class="north">
-    N<svg viewBox="0 0 24 28">
+  <div
+    class="absolute right-[23px] bottom-[38px] text-center font-mono text-caption text-white drop-shadow-[0_1px_2px_black] max-[580px]:hidden"
+  >
+    N<svg class="h-6 w-5" viewBox="0 0 24 28">
       <path fill="currentColor" d="M12 0L23 27 12 21 1 27Z" />
       <path fill="#647982" d="M12 0L23 27 12 21Z" />
     </svg>

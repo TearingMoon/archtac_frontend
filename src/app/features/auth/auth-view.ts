@@ -7,7 +7,6 @@ import { LogoComponent } from '../../shared/components/logo-component/logo-compo
 @Component({
   imports: [FormsModule, RouterLink, LogoComponent],
   selector: 'app-auth-view',
-  styleUrl: './auth-view.css',
   templateUrl: './auth-view.html',
 })
 export class AuthView {

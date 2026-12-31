@@ -12,7 +12,6 @@ import { UnitEditor } from './unit-editor/unit-editor';
   providers: [Operations],
   imports: [ConfirmDelete, MapCanvas, MapSearch, UnitList, UnitDetail, UnitEditor, LucideUsers],
   templateUrl: './map-view.html',
-  styleUrl: './map-view.css',
 })
 export class MapView {
   readonly ops = inject(Operations);

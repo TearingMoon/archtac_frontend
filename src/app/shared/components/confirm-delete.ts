@@ -3,7 +3,7 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
   selector: 'app-confirm-delete',
   template: `<dialog
     #modal
-    class="panel editor"
+    class="panel editor m-auto text-ink wrap-anywhere backdrop:bg-overlay"
     (cancel)="$event.preventDefault(); !busy() && cancel.emit()"
   >
     <h1>¿Eliminar {{ label() }}?</h1>
@@ -11,14 +11,17 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
     @if (error()) {
       <p role="alert">{{ error() }}</p>
     }
-    <div>
-      <button [disabled]="busy()" (click)="cancel.emit()">Cancelar</button>
-      <button class="danger" [disabled]="busy()" (click)="confirm.emit()">Eliminar</button>
+    <div class="flex justify-between">
+      <button class="px-3.5 py-[9px]" [disabled]="busy()" (click)="cancel.emit()">Cancelar</button>
+      <button
+        class="bg-[#93423e] text-white px-3.5 py-[9px]"
+        [disabled]="busy()"
+        (click)="confirm.emit()"
+      >
+        Eliminar
+      </button>
     </div>
   </dialog>`,
-  styles: [
-    'dialog{margin:auto;color:var(--ink);overflow-wrap:anywhere}dialog::backdrop{background:#080b0ec4}div{display:flex;justify-content:space-between}button{padding:9px 14px}.danger{background:#93423e;color:white}',
-  ],
 })
 export class ConfirmDelete {
   readonly label = input.required<string>();

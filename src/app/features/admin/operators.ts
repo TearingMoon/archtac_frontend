@@ -13,7 +13,6 @@ interface Operator {
 @Component({
   imports: [FormsModule, LucideTrash2, LucideSquarePen, ConfirmDelete],
   templateUrl: './operators.html',
-  styleUrl: './operators.css',
 })
 export class Operators {
   readonly auth = inject(AuthService);

@@ -6,7 +6,6 @@ import { UnitSymbol } from '../../../shared/components/unit-symbol/unit-symbol';
   selector: 'app-unit-list',
   imports: [UnitSymbol, LucideX],
   templateUrl: './unit-list.html',
-  styleUrl: './unit-list.css',
 })
 export class UnitList {
   readonly states = states;
