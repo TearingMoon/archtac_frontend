@@ -1,0 +1,14 @@
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+  background: #171a1c;
+}
+.brand {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+a {
+  padding: 6px;
+}

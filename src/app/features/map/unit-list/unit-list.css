@@ -1,0 +1,73 @@
+aside {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 14px;
+}
+.heading span {
+  font: 13px var(--mono);
+  color: var(--dim);
+}
+.heading button {
+  margin-left: auto;
+}
+select {
+  margin: 0 14px 14px;
+  width: calc(100% - 28px);
+  padding: 8px;
+  color: #ccd4d7;
+  background: var(--panel);
+}
+.roster {
+  overflow: auto;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--line);
+}
+.unit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #303638;
+  text-align: left;
+}
+.unit[aria-pressed='true'] {
+  background: #303a40;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.unit b,
+.unit small {
+  overflow-wrap: anywhere;
+}
+.unit small {
+  margin-top: 4px;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c3ccd0;
+  font-size: 11px;
+}
+p {
+  padding: 16px;
+  color: var(--dim);
+}
+.add {
+  padding: 6px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.heading .mobile {
+  margin-left: 0;
+}
+select + select {
+  margin-top: -6px;
+}

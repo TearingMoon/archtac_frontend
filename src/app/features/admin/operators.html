@@ -1,0 +1,96 @@
+<main>
+  <div class="toolbar">
+    <h1>Operadores</h1>
+    <span>{{ filtered.length }}</span>
+    <button class="primary" [disabled]="busy()" (click)="edit()">+ Nuevo operador</button>
+  </div>
+  <input
+    class="query"
+    type="search"
+    placeholder="Buscar por nombre o correo"
+    aria-label="Buscar operadores"
+    [(ngModel)]="query"
+  />
+  @if (error() && !editing() && !deleting()) {
+    <p role="alert">{{ error() }} <button (click)="load()">Recargar</button></p>
+  }
+  <div class="row heading">
+    <span>Usuario</span><span>Correo</span><span>Rol</span><span>Acciones</span>
+  </div>
+  @for (u of filtered; track u.id) {
+    <div class="row">
+      <b
+        >{{ u.username }}
+        @if (u.id === auth.getUser()?.id) {
+          <small>Tu cuenta</small>
+        }</b
+      ><span>{{ u.email }}</span
+      ><span>{{ u.role === 'admin' ? 'Administrador' : 'Operador' }}</span>
+      <div>
+        <button [attr.aria-label]="'Editar ' + u.username" title="Editar" (click)="edit(u)">
+          <svg lucideSquarePen></svg>
+        </button>
+        @if (u.id !== auth.getUser()?.id) {
+          <button
+            class="remove"
+            [attr.aria-label]="'Eliminar ' + u.username"
+            title="Eliminar"
+            (click)="error.set(''); deleting.set(u)"
+          >
+            <svg lucideTrash2></svg>
+          </button>
+        }
+      </div>
+    </div>
+  } @empty {
+    <p>{{ busy() ? 'Cargando operadores…' : 'Sin resultados' }}</p>
+  }
+</main>
+@if (editing(); as u) {
+  <div class="shade">
+    <form class="editor panel" ngNativeValidate (keydown.escape)="close()" (ngSubmit)="save()">
+      <h1>{{ u.id ? 'Editar operador' : 'Nuevo operador' }}</h1>
+      <label
+        >Usuario<input
+          required
+          pattern=".*\S.*"
+          name="username"
+          maxlength="30"
+          [(ngModel)]="u.username"
+      /></label>
+      <label>Correo<input required type="email" name="email" [(ngModel)]="u.email" /></label>
+      <label
+        >Rol<select name="role" [(ngModel)]="u.role" [disabled]="u.id === auth.getUser()?.id">
+          <option value="visitor">Operador</option>
+          <option value="admin">Administrador</option>
+        </select></label
+      >
+      <label
+        >{{ u.id ? 'Nueva contraseña (opcional)' : 'Contraseña'
+        }}<input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          minlength="6"
+          [required]="!u.id"
+          [(ngModel)]="u.password"
+      /></label>
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+      }
+      <div class="toolbar">
+        <button type="button" (click)="close()">Cancelar</button
+        ><button class="primary" [disabled]="busy()">Guardar</button>
+      </div>
+    </form>
+  </div>
+}
+@if (deleting(); as u) {
+  <app-confirm-delete
+    [label]="'la cuenta de ' + u.username"
+    [busy]="busy()"
+    [error]="error()"
+    (cancel)="close()"
+    (confirm)="remove(u)"
+  />
+}

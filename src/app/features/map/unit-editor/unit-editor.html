@@ -1,0 +1,79 @@
+@let draft = unit();
+<div class="shade">
+  <form
+    class="panel editor"
+    #edit="ngForm"
+    (ngSubmit)="edit.valid && save.emit(draft)"
+    (keydown.escape)="!saving() && cancel.emit()"
+  >
+    <h1>
+      <app-unit-symbol [type]="draft.type" [affiliation]="draft.affiliation" />
+      {{ draft.id ? 'Editar unidad' : 'Nueva unidad' }}
+    </h1>
+    <label
+      >Nombre<input name="name" required maxlength="60" pattern=".*\S.*" [(ngModel)]="draft.name"
+    /></label>
+    <div class="coords">
+      <label
+        >Afiliación<select name="affiliation" [(ngModel)]="draft.affiliation">
+          <option value="friendly">Aliada</option>
+          <option value="hostile">Enemiga</option>
+        </select></label
+      >
+      <label
+        >Tipo<select name="type" [(ngModel)]="draft.type">
+          @if (!types.includes(draft.type)) {
+            <option>{{ draft.type }}</option>
+          }
+          @for (t of types; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select></label
+      >
+    </div>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    <label
+      >Estado operativo<select name="status" [(ngModel)]="draft.status">
+        @for (s of states; track s) {
+          <option [ngValue]="$index">{{ s }}</option>
+        }
+      </select></label
+    >
+    <div class="coords">
+      <label
+        >Longitud<input
+          name="x"
+          type="number"
+          min="-180"
+          max="180"
+          step="any"
+          required
+          [(ngModel)]="draft.x"
+      /></label>
+      <label
+        >Latitud<input
+          name="y"
+          type="number"
+          min="-85.0511"
+          max="85.0511"
+          step="any"
+          required
+          [(ngModel)]="draft.y"
+      /></label>
+    </div>
+    @if (edit.controls['x']?.invalid || edit.controls['y']?.invalid) {
+      <small>Longitud ±180°, latitud ±85,0511° (Mercator).</small>
+    }
+    <button type="button" class="on" (click)="!saving() && pick.emit()">
+      <svg lucideCrosshair></svg> Elegir en el mapa
+    </button>
+    <div class="actions">
+      <button type="button" (click)="!saving() && cancel.emit()">Cancelar</button
+      ><button class="primary" [disabled]="edit.invalid || saving()">
+        {{ draft.id ? 'Guardar cambios' : 'Crear unidad' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,25 @@
+@let u = unit();
+<div class="detail panel" [attr.data-state]="u.status">
+  <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
+  <span
+    ><b>{{ u.name }}</b
+    ><small>{{ u.type }} · {{ u.affiliation === 'hostile' ? 'Enemiga' : 'Aliada' }}</small></span
+  >
+  <div class="info">
+    <span><i></i>{{ states[u.status] }}</span
+    ><small>{{ u.y }}°, {{ u.x }}°</small>
+  </div>
+
+  <button class="primary" (click)="edit.emit()"><svg lucideSquarePen></svg> Editar</button>
+  <button
+    class="delete"
+    title="Eliminar unidad"
+    aria-label="Eliminar unidad"
+    (click)="remove.emit()"
+  >
+    <svg lucideTrash2></svg>
+  </button>
+  <button (click)="close.emit()" aria-label="Cerrar ficha">
+    <svg lucideX></svg>
+  </button>
+</div>

@@ -1,18 +1,30 @@
-<main>
-  <div class="grid w-svw h-svh grid-cols-[auto_1fr] grid-rows-[auto_1fr]">
-    <!-- Topbar -->
-    <div class="topbar bg-red-500 col-span-2 h-15">
-      <h1>Welcome to the App</h1>
-    </div>
-
-    <!-- Sidebar -->
-    <div class="sidebar bg-blue-500 w-60">
-      <nav></nav>
-    </div>
-
-    <!-- Main content -->
-    <div class="bg-yellow-500 min-w-0 min-h-0">
-      <router-outlet></router-outlet>
-    </div>
+<header>
+  <div class="brand"><app-logo-component />ArchTac <b>C3</b></div>
+  <nav>
+    <a routerLink="/workspace/map" routerLinkActive="active"><svg lucideMap></svg>Mapa táctico</a>
+    <a routerLink="/workspace/activity" routerLinkActive="active"
+      ><svg lucideScrollText></svg>Actividad</a
+    >
+    @if (auth.isAdmin()) {
+      <a routerLink="/workspace/admin" routerLinkActive="active"
+        ><svg lucideUsers></svg>Operadores</a
+      >
+    }
+  </nav>
+  <div class="clock">
+    <span>{{ time() }} UTC</span>
   </div>
-</main>
+  <button class="profile" (click)="menu = !menu" [attr.aria-expanded]="menu">
+    <span>{{ operator() }}</span><svg lucideChevronDown></svg>
+  </button>
+  @if (menu) {
+    <div class="popover">
+      <span>{{ auth.isAdmin() ? 'Administrador' : 'Operador' }}</span><button
+        (click)="auth.logout()"
+      >
+        Cerrar sesión
+      </button>
+    </div>
+  }
+</header>
+<router-outlet />

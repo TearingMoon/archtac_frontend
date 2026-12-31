@@ -1,0 +1,129 @@
+.map,
+.surface,
+.markers {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+.surface {
+  background: #282f32;
+}
+.placing .surface {
+  cursor: crosshair;
+}
+.markers {
+  pointer-events: none;
+}
+.marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  --symbol-size: 37px;
+  box-shadow: 0 0 0 1px #ffffff80;
+}
+.placing .marker {
+  pointer-events: none;
+}
+.marker b {
+  position: absolute;
+  top: calc(100% + 4px);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #171b1fed;
+  color: #e5e9ec;
+  white-space: nowrap;
+  padding: 3px 6px;
+  font: 12px var(--mono);
+}
+.focused,
+.marker:hover {
+  outline: 2px solid #eff6f8;
+  outline-offset: 3px;
+  z-index: 1;
+}
+.focused b {
+  background: #dce7eb;
+  color: #13181a;
+  top: calc(100% + 7px);
+}
+.readout {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #191c1eeb;
+  padding: 4px 9px;
+  font: 11px var(--mono);
+  color: #c6ced1;
+}
+.readout b {
+  margin-left: 10px;
+}
+.tools,
+.layers {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: grid;
+}
+.tools button {
+  width: 38px;
+  height: 38px;
+  background: var(--panel);
+  border: 1px solid #495055;
+}
+.tools button:hover {
+  background: #3a4247;
+}
+.tools button:first-child,
+.tools button:nth-child(3) {
+  margin-bottom: 9px;
+}
+.layers {
+  right: 60px;
+  padding: 14px;
+  gap: 13px;
+  font-size: 13px;
+}
+.layers input {
+  vertical-align: middle;
+}
+.destination {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 32px;
+  width: min(420px, 90%);
+  padding: 13px;
+}
+.north {
+  position: absolute;
+  bottom: 38px;
+  right: 23px;
+  text-align: center;
+  font: 12px var(--mono);
+  color: white;
+  filter: drop-shadow(0 1px 2px black);
+}
+.north svg {
+  width: 20px;
+  height: 24px;
+}
+@media (max-width: 580px) {
+  .tools {
+    right: 10px;
+    top: 10px;
+  }
+  .north,
+  .readout {
+    display: none;
+  }
+  .marker {
+    --symbol-size: 27px;
+  }
+  .marker b {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+}

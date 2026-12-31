@@ -1,0 +1,29 @@
+.activity {
+  max-width: 1100px;
+  margin: auto;
+  padding: 36px 22px;
+}
+h1 {
+  margin-bottom: 24px;
+}
+article {
+  display: grid;
+  grid-template-columns: 180px 110px 1fr 120px;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+time {
+  font-family: var(--mono);
+  color: var(--dim);
+}
+@media (max-width: 720px) {
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+}

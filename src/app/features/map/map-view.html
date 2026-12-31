@@ -1,0 +1,67 @@
+<main class="workspace" (keydown.escape)="list = false; placing = false; search().clearSearch()">
+  <app-unit-list
+    [class.open]="list"
+    [units]="visible"
+    [selected]="selected"
+    [filter]="filter"
+    [affiliation]="affiliation"
+    (filterAffiliation)="affiliation = $event; selected = undefined"
+    (create)="create()"
+    (choose)="select($event)"
+    (changeFilter)="filter = $event; selected = undefined"
+    (close)="list = false"
+  />
+  <section class="viewport">
+    <app-map-canvas
+      [units]="visible"
+      [selected]="selected"
+      [placing]="placing"
+      (choose)="select($event)"
+      (dismiss)="search().clearSearch()"
+      (picked)="position($event)"
+    />
+    <app-map-search (unit)="select($event)" (place)="show($event)" />
+    @if (ops.error()) {
+      <button class="warning" (click)="load()">{{ ops.error() }} Reintentar</button>
+    }
+    @if (ops.loading()) {
+      <span class="warning">Cargando unidades…</span>
+    }
+    @if (placing) {
+      <button class="notice panel" (click)="placing = false">
+        Selecciona una posición · Cancelar
+      </button>
+    } @else {
+      <button class="mobile panel toggle" (click)="list = true">
+        <svg lucideUsers></svg> Unidades
+      </button>
+      @if (selected; as unit) {
+        <app-unit-detail
+          [unit]="unit"
+          (remove)="saveError = ''; deleting = unit"
+          (edit)="saveError = ''; draft = { ...unit }"
+          (close)="selected = undefined"
+        />
+      }
+    }
+  </section>
+</main>
+@if (draft && !placing) {
+  <app-unit-editor
+    [unit]="draft"
+    [saving]="saving"
+    [error]="saveError"
+    (cancel)="draft = undefined"
+    (save)="save($event)"
+    (pick)="placing = true"
+  />
+}
+@if (deleting; as target) {
+  <app-confirm-delete
+    [label]="'la unidad ' + target.name"
+    [busy]="saving"
+    [error]="saveError"
+    (cancel)="deleting = undefined"
+    (confirm)="remove(target)"
+  />
+}

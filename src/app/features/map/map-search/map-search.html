@@ -1,0 +1,28 @@
+<div class="finder" (keydown.escape)="clearSearch()">
+  <form class="search" (ngSubmit)="search()">
+    <svg lucideSearch></svg>
+    <input
+      type="search"
+      name="query"
+      autocomplete="off"
+      placeholder="Buscar país, ciudad, calle o unidad"
+      aria-label="Buscar país, ciudad, calle o unidad"
+      [(ngModel)]="query"
+      (ngModelChange)="resetResults()"
+    />
+    <button aria-label="Buscar" [disabled]="pending">→</button>
+  </form>
+  @if (query.trim()) {
+    <div class="results" aria-live="polite">
+      @for (u of matches; track u.id) {
+        <button (click)="unit.emit(u)"><b>Unidad</b>{{ u.name }} · {{ u.type }}</button>
+      }
+      @for (r of results; track $index) {
+        <button (click)="place.emit(r); clearSearch()"><b>Lugar</b>{{ r.display_name }}</button>
+      }
+      @if (!results.length) {
+        <p>{{ pending ? 'Buscando…' : message || 'Intro para buscar · © OpenStreetMap' }}</p>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,48 @@
+<aside>
+  <div class="heading">
+    <h1>Unidades</h1>
+    <span>{{ units().length }}</span>
+    <button class="add" (click)="create.emit()">+ Nueva unidad</button
+    ><button class="mobile" (click)="close.emit()" aria-label="Cerrar lista">
+      <svg lucideX></svg>
+    </button>
+  </div>
+  <select
+    aria-label="Filtrar por estado"
+    [value]="filter()"
+    (change)="changeFilter.emit(+$any($event.target).value)"
+  >
+    <option value="-1">Todos los estados</option>
+    @for (s of states; track s) {
+      <option [value]="$index">{{ s }}</option>
+    }
+  </select>
+  <select
+    aria-label="Filtrar por afiliación"
+    [value]="affiliation()"
+    (change)="filterAffiliation.emit($any($event.target).value)"
+  >
+    <option value="">Todas las afiliaciones</option>
+    <option value="friendly">Aliadas</option>
+    <option value="hostile">Enemigas</option>
+  </select>
+  <div class="roster">
+    @for (u of units(); track u.id) {
+      <button
+        class="unit"
+        [attr.aria-pressed]="selected()?.id === u.id"
+        (click)="choose.emit(u)"
+        [attr.data-state]="u.status"
+      >
+        <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
+        <span
+          ><b>{{ u.name }}</b
+          ><small>{{ u.type }}</small></span
+        >
+        <span class="state"><i></i>{{ states[u.status] }}</span>
+      </button>
+    } @empty {
+      <p>Sin resultados</p>
+    }
+  </div>
+</aside>

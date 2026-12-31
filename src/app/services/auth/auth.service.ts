@@ -2,6 +2,10 @@ import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
+interface Tokens {
+  token: string;
+  refreshToken: string;
+}
 export interface AuthUser {
   id: string;
   username: string;
@@ -65,7 +69,60 @@ export class AuthService {
     }
   }
 
+  private refreshing?: Promise<void>;
+  private async send<T>(path: string, method: string, body?: unknown, token?: string): Promise<T> {
+    const res = await fetch('/api' + path, {
+      method,
+      signal: AbortSignal.timeout(12000),
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: 'Bearer ' + token } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok)
+      throw Object.assign(new Error('API'), {
+        status: res.status,
+        code: (await res.json().catch(() => ({}))).code,
+      });
+    return res.status === 204 ? (undefined as T) : res.json();
+  }
+  async login(username: string, password: string, email?: string) {
+    if (email !== undefined) await this.send('/auth/signup', 'POST', { username, password, email });
+    const pair = await this.send<Tokens>('/auth/login', 'POST', { username, password });
+    this.setTokens(pair.token, pair.refreshToken);
+  }
+  private async renew() {
+    const refreshToken = this.refreshToken;
+    const pair = await this.send<Tokens>('/auth/refresh', 'POST', { refreshToken });
+    if (refreshToken !== this.refreshToken) throw new Error('Sesión cambiada');
+    this.setTokens(pair.token, pair.refreshToken);
+  }
+  async request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+    const token = this.token();
+    try {
+      return await this.send<T>(path, method, body, token);
+    } catch (error) {
+      const failure = error as { status: number; code?: string };
+      if (failure.status !== 401) throw error;
+      if (failure.code === 'TOKEN_EXPIRED' && this.refreshToken) {
+        try {
+          if (token === this.token())
+            await (this.refreshing ??= this.renew().finally(() => (this.refreshing = undefined)));
+          return await this.send<T>(path, method, body, this.token());
+        } catch (retry) {
+          if ((retry as { status: number }).status !== 401) throw retry;
+        }
+      }
+      if (token === this.token()) this.logout();
+      throw error;
+    }
+  }
   logout(): void {
+    if (this.refreshToken)
+      void this.send('/auth/logout', 'POST', { refreshToken: this.refreshToken }).catch(
+        () => undefined,
+      );
     this.token.set(undefined);
     this.refreshToken = undefined;
     this.currentUser.set(undefined);
@@ -114,7 +171,11 @@ export class AuthService {
         ...(typeof claims['role'] === 'string' ? { role: claims['role'] } : {}),
       };
     } catch (error) {
-      if (error instanceof SyntaxError || error instanceof DOMException || error instanceof TypeError) {
+      if (
+        error instanceof SyntaxError ||
+        error instanceof DOMException ||
+        error instanceof TypeError
+      ) {
         return undefined;
       }
 

@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:ArchTac_frontEnd": "node dist/ArchTac_frontEnd/server/server.mjs"
+    "serve:ssr:ArchTac_frontEnd": "node dist/ArchTac_frontEnd/server/server.mjs",
+    "symbols": "node scripts/generate-symbols.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
@@ -20,7 +21,11 @@
     "@angular/platform-server": "^22.2.0",
     "@angular/router": "^22.2.0",
     "@angular/ssr": "^22.2.7",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@lucide/angular": "^1.98.0",
+    "@types/leaflet": "^1.9.23",
     "express": "^5.1.0",
+    "leaflet": "^1.9.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -32,6 +37,7 @@
     "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
     "jsdom": "^30.0.0",
+    "milsymbol": "^3.0.7",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.12",

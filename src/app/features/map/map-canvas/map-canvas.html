@@ -1,0 +1,52 @@
+<section class="map" [class.placing]="placing()" [class.light-map]="light">
+  <div #surface class="surface"></div>
+  <div class="markers">
+    @for (u of units(); track u.id) {
+      <button
+        class="marker"
+        [attr.data-state]="u.status"
+        [class.focused]="selected()?.id === u.id"
+        [style.left.px]="point(u).x"
+        [style.top.px]="point(u).y"
+        (click)="choose.emit(u)"
+        [disabled]="placing()"
+      >
+        <app-unit-symbol [type]="u.type" [affiliation]="u.affiliation" />
+        <b><i></i>{{ u.name }}</b>
+      </button>
+    }
+  </div>
+  <div class="readout">
+    {{ center }} <b>Z{{ zoom }}</b>
+  </div>
+  @if (tileError) {
+    <div class="warning">No se pudo cargar parte del mapa. Comprueba tu conexión.</div>
+  }
+  @if (destination && !placing()) {
+    <button class="destination panel" (click)="clearPin()">
+      {{ destination.display_name }} <svg lucideX></svg>
+    </button>
+  }
+  <div class="tools">
+    <button title="Capas" (click)="layers = !layers"><svg lucideLayers></svg></button>
+    <button title="Acercar" [disabled]="zoom >= 19" (click)="map.zoomIn()">
+      <svg lucidePlus></svg>
+    </button>
+    <button title="Alejar" [disabled]="zoom <= 2" (click)="map.zoomOut()">
+      <svg lucideMinus></svg>
+    </button>
+    <button title="Encuadrar unidades" (click)="overview()"><svg lucideLocateFixed></svg></button>
+  </div>
+  @if (layers) {
+    <div class="layers panel">
+      <label><input type="checkbox" [(ngModel)]="light" /> Mapa claro</label
+      ><button (click)="map.fitWorld(); layers = false">Vista mundial</button>
+    </div>
+  }
+  <div class="north">
+    N<svg viewBox="0 0 24 28">
+      <path fill="currentColor" d="M12 0L23 27 12 21 1 27Z" />
+      <path fill="#647982" d="M12 0L23 27 12 21Z" />
+    </svg>
+  </div>
+</section>
